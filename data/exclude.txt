@@ -1,0 +1,13 @@
+# not photographs (prints, paintings, book pages, objects), found by a CLIP photo-vs-artwork scan and checked by eye
+61d820e2-70b
+9acd73bd-d07
+178932f3-152
+66104efd-c85
+7f70f389-e5f
+0d43b665-19e
+4bd16e5c-01d
+f55d983f-48e
+fafe7f52-ca5
+54e386f0-e74
+d68d7d85-7a3
+bde4045e-1ad

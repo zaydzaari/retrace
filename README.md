@@ -2,7 +2,7 @@
 
 **The photos were saved. The families still can't find them.**
 
-Live: https://retrace.51-170-131-7.sslip.io
+Live: https://retrace.51-170-131-7.sslip.io · Demo video (1:47): https://youtu.be/8agGUADEDUw
 
 After the 2011 Great East Japan Earthquake and tsunami, volunteers pulled family photographs from the debris, cleaned them and digitised them. Fifteen years later, about 790,000 rescued keepsakes are still stored in Iwate, Miyagi and Fukushima, including about 68,000 photographs in Rikuzentakata alone, and 14 municipalities have already disposed of stored items (Kyodo News survey of 37 municipalities, March 2026). Archives now offer online viewing and can search by the names, birth years and former towns of people in the photos (Nippon Foundation, 2026).
 

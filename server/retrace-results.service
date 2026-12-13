@@ -1,0 +1,17 @@
+[Unit]
+Description=RETRACE Memory Challenge results (anonymous)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/retrace-results/results.py
+Environment=RESULTS_FILE=/var/lib/retrace-results/challenge.jsonl PORT=5310
+DynamicUser=yes
+StateDirectory=retrace-results
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

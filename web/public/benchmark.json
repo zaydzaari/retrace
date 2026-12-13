@@ -1,0 +1,158 @@
+{
+ "archive": 3381,
+ "perCondition": 500,
+ "results": {
+  "accurate": {
+   "Random": {
+    "top1": 0,
+    "top5": 0.1,
+    "top10": 0.3,
+    "median": 1691
+   },
+   "CLIP text search": {
+    "top1": 1,
+    "top5": 1.8,
+    "top10": 3.2,
+    "median": 594
+   },
+   "RETRACE from the same sentence": {
+    "top1": 1.2,
+    "top5": 11.8,
+    "top10": 18.8,
+    "median": 101
+   },
+   "RETRACE, product (AND) instead of mean": {
+    "top1": 48.2,
+    "top5": 66.2,
+    "top10": 72.2,
+    "median": 2
+   },
+   "RETRACE, confidence ignored": {
+    "top1": 53.8,
+    "top5": 78.2,
+    "top10": 85.8,
+    "median": 1
+   },
+   "RETRACE full": {
+    "top1": 53,
+    "top5": 77.6,
+    "top10": 85.6,
+    "median": 1
+   }
+  },
+  "wrongColor": {
+   "Random": {
+    "top1": 0,
+    "top5": 0.1,
+    "top10": 0.3,
+    "median": 1691
+   },
+   "CLIP text search": {
+    "top1": 0.6,
+    "top5": 1.6,
+    "top10": 3,
+    "median": 782
+   },
+   "RETRACE from the same sentence": {
+    "top1": 1,
+    "top5": 6.2,
+    "top10": 12.2,
+    "median": 120
+   },
+   "RETRACE, product (AND) instead of mean": {
+    "top1": 27.6,
+    "top5": 47.6,
+    "top10": 56.8,
+    "median": 6
+   },
+   "RETRACE, confidence ignored": {
+    "top1": 36.6,
+    "top5": 60.2,
+    "top10": 70,
+    "median": 3
+   },
+   "RETRACE full": {
+    "top1": 35.4,
+    "top5": 58.4,
+    "top10": 68.2,
+    "median": 4
+   }
+  },
+  "wrongColorUnsure": {
+   "Random": {
+    "top1": 0,
+    "top5": 0.1,
+    "top10": 0.3,
+    "median": 1691
+   },
+   "CLIP text search": {
+    "top1": 0.2,
+    "top5": 1.6,
+    "top10": 2.8,
+    "median": 572
+   },
+   "RETRACE from the same sentence": {
+    "top1": 1.8,
+    "top5": 8,
+    "top10": 11.8,
+    "median": 84
+   },
+   "RETRACE, product (AND) instead of mean": {
+    "top1": 30.8,
+    "top5": 55,
+    "top10": 62.4,
+    "median": 4
+   },
+   "RETRACE, confidence ignored": {
+    "top1": 35.6,
+    "top5": 62.6,
+    "top10": 73.4,
+    "median": 3
+   },
+   "RETRACE full": {
+    "top1": 38,
+    "top5": 65,
+    "top10": 71.2,
+    "median": 2
+   }
+  },
+  "forgotten": {
+   "Random": {
+    "top1": 0,
+    "top5": 0.1,
+    "top10": 0.3,
+    "median": 1691
+   },
+   "CLIP text search": {
+    "top1": 0,
+    "top5": 0.2,
+    "top10": 0.8,
+    "median": 1072
+   },
+   "RETRACE from the same sentence": {
+    "top1": 0.4,
+    "top5": 1.6,
+    "top10": 3.8,
+    "median": 412
+   },
+   "RETRACE, product (AND) instead of mean": {
+    "top1": 2.6,
+    "top5": 10.8,
+    "top10": 15.6,
+    "median": 140.5
+   },
+   "RETRACE, confidence ignored": {
+    "top1": 2.8,
+    "top5": 10.6,
+    "top10": 17.8,
+    "median": 108
+   },
+   "RETRACE full": {
+    "top1": 3.2,
+    "top5": 11,
+    "top10": 17.2,
+    "median": 115
+   }
+  }
+ }
+}

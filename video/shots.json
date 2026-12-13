@@ -1,0 +1,78 @@
+[
+  {
+    "seconds": 3,
+    "photo": "p3306",
+    "narration": "In 2011, the tsunami swept away family albums."
+  },
+  {
+    "seconds": 6,
+    "title": "11 March 2011",
+    "body": "The Great East Japan Earthquake and tsunami swept away homes and family albums. Volunteers recovered, cleaned and digitised photographs.\nOne volunteer project alone digitised more than 750,000 images.",
+    "source": "NPR, 2021",
+    "narration": "Volunteers saved the photographs. One project digitised more than seven hundred and fifty thousand images."
+  },
+  {
+    "seconds": 2,
+    "photo": "p3302",
+    "narration": "Fifteen years later,"
+  },
+  {
+    "seconds": 5,
+    "title": "About 790,000 keepsakes",
+    "body": "Still stored in Iwate, Miyagi and Fukushima.\nIncluding about 68,000 photographs in Rikuzentakata alone.",
+    "source": "Kyodo News, survey of 37 municipalities, March 2026",
+    "accent": true,
+    "narration": "about seven hundred and ninety thousand keepsakes are still in storage."
+  },
+  {
+    "seconds": 2,
+    "photo": "p3408",
+    "narration": "To find yours,"
+  },
+  {
+    "seconds": 4,
+    "title": "You still have to visit.",
+    "body": "Families travel there and look through photographs by hand.\nMany moved away; many are elderly.",
+    "source": "Kyodo News, March 2026",
+    "narration": "you travel there and look by hand. Many families moved away."
+  },
+  {
+    "seconds": 2,
+    "photo": "p3348",
+    "narration": "Some collections are being lost."
+  },
+  {
+    "seconds": 4,
+    "title": "14 municipalities",
+    "body": "Have already disposed of stored items, citing deterioration, fewer people coming to collect, and storage costs.",
+    "source": "Kyodo News, 2026",
+    "narration": "Fourteen municipalities have already disposed of stored items."
+  },
+  {
+    "seconds": 2,
+    "photo": "p3306",
+    "narration": "The problem keeps recurring."
+  },
+  {
+    "seconds": 5,
+    "title": "Helene, 2024. Los Angeles, 2025.",
+    "body": "Volunteers posted found photos online one at a time after Hurricane Helene and the Los Angeles fires.\nOne had returned about 70 of more than 500.",
+    "source": "Associated Press, 2025",
+    "narration": "After Helene and the Los Angeles fires, volunteers posted found photos one at a time."
+  },
+  {
+    "seconds": 6,
+    "title": "Search with what you remember.",
+    "body": "Draw, type or speak in English or Japanese. Say how sure you are. RETRACE handles a detail remembered wrong and prepares a claim request the archive verifies.",
+    "source": "RETRACE demonstration | Openly licensed photos; real rescued photos are private.",
+    "narration": "RETRACE accepts memory. Draw, type or speak. Mark uncertainty. The archive verifies your claim."
+  },
+  {
+    "seconds": 4,
+    "title": "RETRACE",
+    "body": "The photos were saved. The families still can't find them.",
+    "source": "Designed to run inside the archive.",
+    "ending": true,
+    "narration": "The photos were saved. The families still can't find them."
+  }
+]

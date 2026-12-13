@@ -132,6 +132,7 @@ export function Research() {
       ) : <p className="mt-3 text-muted">Benchmark results load here.</p>}
 
       <h3 className="mt-8 text-sm text-ink">Human test: the Memory Challenge</h3>
+      <p className="mt-2 text-sm text-muted">The Challenge uses a demo set of five photographs the detector reads clearly, so these results show the best case, not typical accuracy.</p>
       {human.length ? (
         <>
           <p className="mt-2 text-sm"><span className="text-ink">{human.length} completed rounds</span>: {found.length} found their photograph ({Math.round(100 * found.length / human.length)}%), {top10} of them in the top 10 results. {found.length > 0 && <>Among successes, median position #{[...found].sort((a, b) => a.rank! - b.rank!)[Math.floor(found.length / 2)].rank}; median search time {[...found].sort((a, b) => a.seconds - b.seconds)[Math.floor(found.length / 2)].seconds}s.</>}</p>

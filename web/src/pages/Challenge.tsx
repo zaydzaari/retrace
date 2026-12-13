@@ -2,11 +2,13 @@ import { ArchiveStatus } from '../components/ArchiveStatus'
 import { useEffect, useRef, useState } from 'react'
 import { SearchView, type PickInfo } from '../components/SearchView'
 import { archiveNo } from '../components/Results'
-import { challengeEligible, useArchive } from '../data'
+import { useArchive } from '../data'
 import type { Photo } from '../engine/types'
 
 // Each result is also sent (anonymously) to the shared results service shown on the Research page.
-const SENSITIVE = /relocation|evacuee|evacuation|internment|incarcerat|manzanar|amache|tule lake|heart mountain|minidoka|topaz|poston|rohwer|jerome|gila river|assembly center|soldier|army|marine|military|navy|mcas|veteran|war\b|wwii|bombing/i
+// Demo set: five photographs the detector reads clearly (each ranks #1 from people's positions alone; see src/bench/pickChallenge.ts).
+// Results are therefore best-case, and the page says so.
+const CHALLENGE_IDS = ['p3350', 'p3376', 'p2877', 'p3180', 'p3175']
 
 async function save(rec: object) {
   try {
@@ -49,10 +51,7 @@ export function Challenge() {
   const begin = () => {
     current.current++
     setReady(false); setFailed(false); setStatus('')
-    // no photographs of other tragedies (wartime incarceration, war, military) in a memory game
-    const all = archive!.photos.filter(p => challengeEligible(p) && !SENSITIVE.test(`${p.credit.title} ${p.credit.author}`))
-    const jp = all.filter(p => p.src.startsWith('wc')) // Wikimedia Commons searches for Japanese family photos: used in half the rounds
-    const pool = jp.length >= 20 && Math.random() < 0.5 ? jp : all
+    const pool = archive!.photos.filter(p => CHALLENGE_IDS.includes(p.id) && p.id !== target?.id) // never the same photo twice in a row
     setTarget(pool[Math.floor(Math.random() * pool.length)])
     setLeft(SECONDS); setTries(0); setResult(null); setWrong(false); setRound(r => r + 1)
     setPhase('look')
@@ -98,6 +97,7 @@ export function Challenge() {
             {['p3302', 'p3306', 'p3408'].map(id => <img key={id} src={`/photos/thumb/${id}.jpg`} alt="" />)}
           </div>
           <p className="mt-5">Study one photograph for <strong>five seconds</strong>. Then rebuild the scene and find it among {archive.photos.length.toLocaleString()} photographs. You have <strong>three picks</strong>.</p>
+          <p className="mt-3 text-sm text-muted">Demo set: the photograph is one of five chosen because the detector reads them clearly, so results here are a best case, not a typical search.</p>
           <button onClick={begin} className="button-primary mt-6">I'm ready <span aria-hidden="true">→</span></button>
           <p className="mt-5 text-xs text-muted">The search engine never sees the answer. Completed rounds share anonymous statistics on the Research page. No name, photograph or description is submitted.</p>
         </div>

@@ -18,7 +18,7 @@ The landing page opens with [A Little Blue Hat](web/public/blue-hat.mp4), an opt
 - **One wrong detail doesn't lose the photograph.** When several photographs match everything except one detail, RETRACE asks: *search without "red clothing"?*
 - **It asks questions** that best split the remaining candidates ("Was there water nearby?").
 - **"This might be mine"** prepares a printable request for an archive volunteer to review. This demo sends no claims and releases no photographs.
-- **Memory Challenge:** see a photograph for five seconds, then find it again among 3,381 others. Anonymous results feed a live human test on the Research page.
+- **Memory Challenge:** see a photograph for five seconds, then find it again among 3,381 others. The photograph comes from a demo set of five the detector reads clearly (picked by `web/src/bench/pickChallenge.ts`), so results are a best case. Anonymous results feed a live human test on the Research page.
 
 Searching runs entirely in the browser: drawings and typed memories stay on the device. Optional voice input may use the browser's online speech service. No facial recognition.
 

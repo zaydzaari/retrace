@@ -28,3 +28,16 @@ Thumbs.db
 
 # rejected-candidate lists: only needed locally (contain third-party creator metadata)
 /data/candidates*.csv
+
+# private working notes and drafts (kept locally, not published)
+/SUBMISSION.md
+/DEMO.md
+/PLAN*.md
+/MORNING.md
+/FRAMING.md
+/web/README.md
+/web/DESIGN.md
+/web/preview/
+/video/*
+!/video/blue_hat.py
+/data/*.before-*

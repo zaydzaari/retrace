@@ -1,3 +1,5 @@
+> **Historical working notes from the hackathon night; parts are out of date.** For the current project see README.md.
+
 # RETRACE 2.0: reframe and improve
 
 Deadline: submit **before 10:00, Sun 13 Dec 2026**. Live now: https://retrace.51-170-131-7.sslip.io

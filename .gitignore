@@ -25,3 +25,6 @@ Thumbs.db
 
 # model weights (downloaded by pipeline/00_models.py)
 *.pt
+
+# rejected-candidate lists: only needed locally (contain third-party creator metadata)
+/data/candidates*.csv

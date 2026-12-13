@@ -13,13 +13,15 @@ export function Inspector({ item, meta, onClose, action }: {
   const dialog = useRef<HTMLDivElement>(null)
   const [overlay, setOverlay] = useState(false)
   const [claim, setClaim] = useState(false)
+  const [date] = useState(() => new Date().toLocaleDateString())
+  const [copyStatus, setCopyStatus] = useState('')
   const [who, setWho] = useState({ name: '', contact: '', note: '' })
   const p = item.photo
   // The claim request is only shown, copied or printed here; nothing is stored or sent.
   const claimText = [
     'PHOTOGRAPH CLAIM REQUEST (prepared with RETRACE)',
     `Photograph: ${archiveNo(p.id)}`,
-    `Date: ${new Date().toLocaleDateString()}`,
+    `Date: ${date}`,
     '',
     'What I remembered before finding it:',
     ...(item.parts.length ? item.parts.map(x => `- ${x.label} (${x.s >= 0.7 ? 'matches' : x.s >= 0.3 ? 'partly matches' : 'does not match'})`) : ['- (no details entered)']),
@@ -104,7 +106,7 @@ export function Inspector({ item, meta, onClose, action }: {
           {!action && claim && (
             <div className="mt-5 border-t border-rule pt-4 text-sm">
               <h3 className="font-serif text-2xl">Ask the archive to check</h3>
-              <p className="mt-1 text-xs text-muted">The archive verifies every claim before a photograph is released. Nothing you type here is stored or sent by RETRACE.</p>
+              <p className="mt-1 text-xs text-muted">Prepare a request for an archive volunteer to review. This demo does not send claims or store your contact details.</p>
               {(['name', 'contact', 'note'] as const).map(k => (
                 <label key={k} className="mt-3 block">
                   <span className="text-xs text-muted">{k === 'name' ? 'Your name' : k === 'contact' ? 'Phone or email' : 'Why you think it is yours (who is in it, where, when)'}</span>
@@ -114,9 +116,11 @@ export function Inspector({ item, meta, onClose, action }: {
                 </label>
               ))}
               <div className="mt-4 flex gap-3">
-                <button onClick={() => navigator.clipboard?.writeText(claimText)} className="border border-rule px-4 py-2 hover:border-ink">Copy request</button>
+                <button onClick={async () => { try { await navigator.clipboard.writeText(claimText); setCopyStatus('Request copied.') } catch { setCopyStatus('Copy unavailable. Select the request below or print it.') } }} className="border border-rule px-4 py-2 hover:border-ink">Copy request</button>
                 <button onClick={() => window.print()} className="border border-seal bg-seal/10 px-4 py-2 text-seal hover:bg-seal/20">Print request</button>
               </div>
+              <p role="status" className="mt-2 text-sm">{copyStatus}</p>
+              {copyStatus.startsWith('Copy unavailable') && <textarea aria-label="Prepared request" readOnly value={claimText} className="w-full" rows={6} />}
               <pre className="claim-print hidden whitespace-pre-wrap font-sans text-black print:block">{claimText}</pre>
             </div>
           )}

@@ -1,3 +1,5 @@
+> **Historical working notes from the hackathon night; parts are out of date.** For the current project see README.md.
+
 # RETRACE: morning report (Sun 13 Dec)
 
 **The story:** *"The photos were saved. The families still can't find them."* (framing in `FRAMING.md`, demo script in `DEMO.md`)
@@ -23,9 +25,9 @@
 
 | Memory | RETRACE | Same sentence, read by RETRACE | CLIP text search |
 |---|---|---|---|
-| Accurate | **85.6%** | 18.8% | 3.2% |
-| One colour wrong | **68.2%** | 12.2% | 3.0% |
-| One colour wrong, marked unsure | **71.2%** | 11.8% | 2.8% |
+| Accurate | **85.6%** | 23.6% | 3.2% |
+| One colour wrong | **68.2%** | 11.0% | 3.0% |
+| One colour wrong, marked unsure | **71.2%** | 12.2% | 2.8% |
 | Things forgotten, far off | **17.2%** | 3.8% | 0.8% |
 
 500 memories per row, archive of **3,381 photos**. "Same sentence" = the exact sentence CLIP gets, read by Describe-it-in-words.

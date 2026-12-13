@@ -4,34 +4,36 @@
 
 Live: https://retrace.51-170-131-7.sslip.io
 
-After the 2011 Great East Japan Earthquake and tsunami, volunteers pulled family photographs from the debris, cleaned them and digitised them. Fifteen years later, about 790,000 rescued keepsakes are still stored in Iwate, Miyagi and Fukushima, including about 68,000 photographs in Rikuzentakata alone, and 14 municipalities have already disposed of stored items (Kyodo News survey of 37 municipalities, March 2026). To find yours, you travel there and look through them by hand.
+After the 2011 Great East Japan Earthquake and tsunami, volunteers pulled family photographs from the debris, cleaned them and digitised them. Fifteen years later, about 790,000 rescued keepsakes are still stored in Iwate, Miyagi and Fukushima, including about 68,000 photographs in Rikuzentakata alone, and 14 municipalities have already disposed of stored items (Kyodo News survey of 37 municipalities, March 2026). Archives now offer online viewing and can search by the names, birth years and former towns of people in the photos (Nippon Foundation, 2026).
 
-A family searching for a photograph rarely knows a date or a file name. They remember fragments: *my mother, a tree on the left, I think she wore red.* No search engine accepts that. RETRACE does.
+But a family often has no name, date or neighbourhood to search with. They remember fragments of a scene: *my mother, a tree on the left, I think she wore red.* RETRACE lets them search with that.
 
 ## What it does
 
+The landing page opens with [A Little Blue Hat](web/public/blue-hat.mp4), an optional 39-second film with English captions, synthetic Kokoro narration and an original score. The interactive **Try the example** section runs the actual search engine on a deliberately mistaken memory.
+
 - **Draw, type or say what you remember** (English or Japanese): people, clothing colours, trees, houses, sea, mountains, and where they were.
-- **Say how sure you are** about each detail. Sure details count more; unsure ones still help.
-- **Empty space is unknown.** Only what you remember is compared; nothing you left out counts against a photograph.
+- **Say how sure you are** about each detail. Sure details count more; unsure ones still help. It's your control over the ranking.
+- **Empty space is unknown.** Blank areas of the canvas are ignored, so scenery you forgot never counts against a photograph. (Drawing people does tell it roughly how many were there.)
 - **One wrong detail doesn't lose the photograph.** When several photographs match everything except one detail, RETRACE asks: *search without "red clothing"?*
 - **It asks questions** that best split the remaining candidates ("Was there water nearby?").
-- **"This might be mine"** prepares a claim request for the archive, which verifies it before releasing any photograph.
+- **"This might be mine"** prepares a printable request for an archive volunteer to review. This demo sends no claims and releases no photographs.
 - **Memory Challenge:** see a photograph for five seconds, then find it again among 3,381 others. Anonymous results feed a live human test on the Research page.
 
-Searching runs entirely in the browser. No photograph or memory is sent anywhere. No facial recognition.
+Searching runs entirely in the browser: drawings and typed memories stay on the device. Optional voice input may use the browser's online speech service. No facial recognition.
 
 ## Does it work?
 
-500 held-out simulated memories per condition, searched against 3,381 photographs. Percentage with the right photograph in the top 10 (full tables on the site's Research page and in `web/public/benchmark.json`):
+500 simulated memories per condition (the odd-numbered half; settings were tuned on 1,000 of the others; target photos can recur, so this is a held-out memory test), searched against 3,381 photographs. Percentage with the right photograph in the top 10 (full tables on the site's Research page and in `web/public/benchmark.json`):
 
 | Memory | RETRACE (canvas) | RETRACE from the same sentence | CLIP text search | Random |
 |---|---|---|---|---|
-| Accurate | **85.6%** | 18.8% | 3.2% | 0.3% |
-| One colour remembered wrong | **68.2%** | 12.2% | 3.0% | 0.3% |
-| One colour wrong, marked unsure | **71.2%** | 11.8% | 2.8% | 0.3% |
+| Accurate | **85.6%** | 23.6% | 3.2% | 0.3% |
+| One colour remembered wrong | **68.2%** | 11.0% | 3.0% | 0.3% |
+| One colour wrong, marked unsure | **71.2%** | 12.2% | 2.8% | 0.3% |
 | 1–2 things forgotten, positions far off | **17.2%** | 3.8% | 0.8% | 0.3% |
 
-Limits, stated plainly: the simulated memories are built from the same detections the engine uses, so they flatter it. The even-numbered memories were used to tune the settings and are not counted. Ties are scored at their average position. Real people (the Memory Challenge) are the fairer test.
+Limits, stated plainly: the simulated memories are built from the same detections the engine uses, so they flatter it. The 85.6% is the accurate-memory condition only; across all four conditions the canvas averages about 60%. The canvas gets positions the sentences omit, so the fair comparison is between the two text columns. Confidence weighting did not raise accuracy in the simulations; it is there so people can say what matters. Ties are scored at their average position. Real people (the Memory Challenge) are the fairer test.
 
 ## Why the demo doesn't use the real photographs
 

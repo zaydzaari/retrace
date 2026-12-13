@@ -16,10 +16,10 @@
     "median": 594
    },
    "RETRACE from the same sentence": {
-    "top1": 1.2,
-    "top5": 11.8,
-    "top10": 18.8,
-    "median": 101
+    "top1": 1.6,
+    "top5": 14.6,
+    "top10": 23.6,
+    "median": 75
    },
    "RETRACE, product (AND) instead of mean": {
     "top1": 48.2,
@@ -54,10 +54,10 @@
     "median": 782
    },
    "RETRACE from the same sentence": {
-    "top1": 1,
-    "top5": 6.2,
-    "top10": 12.2,
-    "median": 120
+    "top1": 0.8,
+    "top5": 6.6,
+    "top10": 11,
+    "median": 131
    },
    "RETRACE, product (AND) instead of mean": {
     "top1": 27.6,
@@ -92,10 +92,10 @@
     "median": 572
    },
    "RETRACE from the same sentence": {
-    "top1": 1.8,
-    "top5": 8,
-    "top10": 11.8,
-    "median": 84
+    "top1": 1.2,
+    "top5": 8.2,
+    "top10": 12.2,
+    "median": 87
    },
    "RETRACE, product (AND) instead of mean": {
     "top1": 30.8,
@@ -130,10 +130,10 @@
     "median": 1072
    },
    "RETRACE from the same sentence": {
-    "top1": 0.4,
+    "top1": 0.2,
     "top5": 1.6,
     "top10": 3.8,
-    "median": 412
+    "median": 382.5
    },
    "RETRACE, product (AND) instead of mean": {
     "top1": 2.6,

@@ -56,3 +56,25 @@ it('positions never stated stay unplaced; a stated side is kept', () => {
   expect(water.x).toBeLessThan(0.36)
   expect(d.elements.find(e => e.kind === 'tree')!.pos).toBe('free')
 })
+
+group('counts, Japanese words and negation', () => {
+  it('reads zero and large counts', () => {
+    expect(people('0 people')).toHaveLength(0)
+    expect(people('no people')).toHaveLength(0)
+    expect(people('10 people')).toHaveLength(10)
+  })
+  it('reads Japanese counters and pairs once', () => {
+    expect(people('三人')).toHaveLength(3)
+    expect(people('3人と海')).toHaveLength(3)
+    expect(people('祖父母')).toHaveLength(2)
+    expect(people('夫婦')).toHaveLength(2)
+  })
+  it('does not read colours or houses inside other words', () => {
+    expect(people('赤ちゃん')[0].color).toBeUndefined()
+    expect(kinds('家族')).toEqual([])
+  })
+  it('skips negated scenery and keeps two trees in two places', () => {
+    expect(kinds('three people, no trees')).toEqual(['person', 'person', 'person'])
+    expect(kinds('a tree on the left and a tree on the right')).toEqual(['tree', 'tree'])
+  })
+})

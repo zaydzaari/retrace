@@ -1,3 +1,5 @@
+> **Historical working notes from the hackathon night; parts are out of date.** For the current project see README.md.
+
 # RETRACE: the framing plan
 
 ## 1. The one sentence (use it everywhere)
@@ -6,7 +8,7 @@
 ## 2. The story in 5 beats (video, landing page, Research page)
 1. **The rescue (2011).** The tsunami swept away homes and family albums. Volunteers pulled the photos out of the debris, cleaned them and scanned them. For many families, those photos are the only pictures left of people who died.
 2. **The forgetting (15 years).** The rescue made headlines. Then the news left. Today **about 790,000 rescued items are still in storage** in Iwate, Miyagi and Fukushima, including **about 68,000 photos in Rikuzentakata alone** (Kyodo, March 2026).
-3. **The real problem: search.** To find their photos, families must **travel there and look through them one by one**. Many have moved away. Many are elderly. They don't know a date or a file name. They only have **memory**.
+3. **The real problem: search.** Archives offer online viewing and can search by the names, birth years and former towns of people in the photos (Nippon Foundation, 2026). But many families have none of that to search with: no name, no date. They only have **a memory of the scene**.
 4. **The clock is ticking.** **14 towns have already thrown items away**, because of decay, fewer visitors and storage costs, and the financial burden keeps growing (Kyodo 2026). Every year that passes, more photos are never found.
 5. **RETRACE.** The only search key a family has is memory, and no search engine accepts memory. RETRACE does: draw what you remember, say how sure you are, fix your mistakes, and search from anywhere.
 

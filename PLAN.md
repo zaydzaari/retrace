@@ -1,3 +1,5 @@
+> **Historical working notes from the hackathon night; parts are out of date.** For the current project see README.md.
+
 # RETRACE — Build Plan
 
 **Deadline:** Sun 13 Dec 2026, 17:00 · **Submit by:** 16:00 · **Work budget:** ~13 h (after sleep + meals)

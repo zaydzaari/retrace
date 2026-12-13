@@ -77,8 +77,10 @@ const posSim = (e: Element, d: Box) =>
 function match(drawn: Element[], found: (Box & { color?: ColorName; lab?: Lab })[], p: Photo, meta: Meta): number[] {
   const pairs: [number, number, number][] = []
   // best pairs first: close in what is known of the position, and (for unplaced people) wearing the remembered colour
+  // an unplaced person with no colour fits anyone, so it waits until the constrained people are matched
   const cost = (d: Element, f: (typeof found)[number]) =>
-    d.pos ? 1 - posSim(d, f) * (d.color && !p.bw ? colorSim(d.color, f.color, f.lab, meta) : 1) : (d.x - f.x) ** 2 + (d.y - f.y) ** 2
+    d.pos === 'free' && !d.color ? 1
+      : d.pos ? 1 - posSim(d, f) * (d.color && !p.bw ? colorSim(d.color, f.color, f.lab, meta) : 1) : (d.x - f.x) ** 2 + (d.y - f.y) ** 2
   drawn.forEach((d, i) => found.forEach((f, j) => pairs.push([cost(d, f), i, j])))
   pairs.sort((a, b) => a[0] - b[0])
   const res = drawn.map(() => -1), used = new Set<number>()
@@ -91,7 +93,8 @@ const countScore = (a: number, b: number) => [1, 0.5, 0.2][Math.abs(a - b)] ?? 0
 /** All evidence parts for one photo. Part ids are stable so recovery can switch them off. */
 export function parts(m: Memory, p: Photo, meta: Meta): Part[] {
   const out: Part[] = []
-  const people = m.elements.filter(e => e.kind === 'person')
+  // a colour the user set aside must not steer which detected person is matched either
+  const people = m.elements.filter(e => e.kind === 'person').map(e => m.ignored.includes(`${e.id}:color`) ? { ...e, color: undefined } : e)
   const cars = m.elements.filter(e => e.kind === 'car')
   const pm = match(people, p.people, p, meta)
   people.forEach((e, i) => {

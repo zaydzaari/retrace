@@ -26,6 +26,8 @@ def clean(d):
          "details": num("details", 0, 200), "questions": num("questions", 0, 50), "rank": num("rank", 1, 100000)}
     if r["seconds"] is None or r["archive"] is None or (r["found"] and r["rank"] is None):
         return None
+    if r["rank"] is not None and r["rank"] > r["archive"]:  # a rank past the end of the archive is not a real round
+        return None
     if not r["found"]:
         r["rank"] = None
     r["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -91,6 +93,7 @@ if __name__ == "__main__":
         assert clean({"found": True, "seconds": 40, "archive": 3212}) is None          # found needs a rank
         assert clean({"found": False, "rank": 9, "seconds": 40, "archive": 3212})["rank"] is None
         assert clean({"found": "yes", "seconds": 1, "archive": 1}) is None
+        assert clean({"found": True, "rank": 5000, "seconds": 9, "archive": 3381}) is None  # rank beyond the archive
         assert clean({"found": True, "rank": True, "seconds": 1, "archive": 1}) is None  # bool is not a number
         assert clean([1, 2]) is None
         print("self-check ok")

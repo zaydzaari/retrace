@@ -21,24 +21,26 @@ const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mt-14
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href} target="_blank" rel="noreferrer" className="text-ink underline">{children}</a>
 
 export function Research() {
+  const [condition, setCondition] = useState('accurate')
   const bench = useJson<Bench>('/benchmark.json')
   // human test: every Memory Challenge played on the live site, stored anonymously by the results service
-  const human = useJson<Human[]>('/api/challenge') ?? []
+  const records = useJson<Human[]>('/api/challenge')
+  const human = Array.isArray(records) ? records : []
   const found = human.filter(h => h.found)
   const top10 = found.filter(h => h.rank! <= 10).length
   return (
     <main className="editorial-page mx-auto max-w-3xl px-4 pb-20 leading-relaxed text-ink">
-      <p className="text-xs text-muted">Research and evidence</p>
-      <h1 className="mt-2 font-serif text-5xl">The photos were saved. The families still can't find them.</h1>
+      <p className="folio">Research and evidence</p>
+      <h1 className="mt-2 font-serif text-5xl">The photos were saved. The search continues.</h1>
 
-      <p className="mt-6 border-l-2 border-seal pl-4 font-serif text-xl text-ink">The photographs were rescued. The problem left is finding them, and the only search key a family has is memory. No search engine accepts memory. RETRACE does.</p>
+      <p className="mt-6 border-l-2 border-seal pl-4 font-serif text-xl text-ink">A name or date can help an archive identify a photograph. What can a family search with when all they remember is a scene?</p>
 
       <dl className="mt-8 grid grid-cols-2 gap-px border border-rule bg-ink/10 sm:grid-cols-4">
         {[
           ['About 790,000', 'rescued keepsakes still stored, 15 years on (Kyodo 2026)'],
           ['14', 'municipalities have already disposed of stored items (Kyodo 2026)'],
-          [bench?.results.accurate ? `${Math.round(bench.results.accurate['RETRACE full'].top10)}% vs ${Math.round(bench.results.accurate['CLIP text search'].top10)}%` : '…', 'right photograph in the top 10: RETRACE vs text search (simulated memories)'],
-          [human.length ? String(human.length) : 'Live', human.length ? 'Memory Challenge attempts by real people' : 'human test: results appear here as people play'],
+          [bench?.results.accurate ? `${Math.round(bench.results.accurate['RETRACE full'].top10)}% vs ${Math.round(bench.results.accurate['CLIP text search'].top10)}%` : '…', 'top 10 with accurate simulations · canvas vs CLIP text'],
+          [human.length ? String(human.length) : '—', human.length ? 'completed challenge rounds' : 'completed rounds reported'],
         ].map(([big, text]) => (
           <div key={text} className="bg-paper p-4">
             <dt className="font-serif text-3xl text-ink">{big}</dt>
@@ -69,7 +71,7 @@ export function Research() {
         <A href="https://news.tv-asahi.co.jp/news_society/articles/000489729.html">TV Asahi (2026)</A> ·{' '}
         <A href="https://sanriku-archive.org/">Sanriku Archive</A>
       </p>
-      <p className="mt-3">The photographs were saved; the problem is finding them. Owners search by visiting in person, and staff identify owners from visitors' information and from the places and people in the pictures (<A href="https://www.bernama.com/tv/news.php?id=2532759">Kyodo, 2026</A>). Families who moved away, or who are elderly, cannot easily do that. And people searching rarely know a date, a place or a filename. They may remember people, clothing or where a tree stood in the photograph.</p>
+      <p className="mt-3">The photographs were saved; the problem is finding them. The archive has offered permission-based online viewing since late 2022. Staff also use names, birth years and neighbourhoods to narrow a search (<A href="https://www.nippon-foundation.or.jp/journal/2026/119292/disaster">Nippon Foundation, 2026</A>). RETRACE explores a complementary way to search when families remember visual details instead.</p>
 
       <H2>Why this demonstration does not use the real photographs</H2>
       <p className="mt-3">The rescued photographs are private family photographs. They must never be put on the public internet, and the archive releases them only after checking who is asking. That is exactly why RETRACE is designed to run <strong>inside</strong> an archive, for the families, rather than as a public website of their photographs. To show that it works, this demonstration searches thousands of openly licensed family photographs instead, including photographs from Japan, and measures how often people and simulated memories find the right one.</p>
@@ -77,25 +79,39 @@ export function Research() {
       <H2>How RETRACE helps</H2>
       <p className="mt-3">RETRACE turns those fragments into a search. You place what you remember on a canvas and say how sure you are. Three rules make it fit how memory actually works:</p>
       <ul className="mt-3 list-disc space-y-2 pl-6">
-        <li><strong>Empty space is unknown.</strong> Only what you placed is compared. Things you didn't mention never count against a photograph.</li>
-        <li><strong>Confidence is weight.</strong> Details you are sure of count more; uncertain ones still help without excluding anything.</li>
-        <li><strong>One wrong detail doesn't lose the photograph.</strong> Scores are a confidence-weighted average, not an all-or-nothing match. When several photographs match everything except one detail, RETRACE asks whether to search without it. It never tells you your memory is wrong.</li>
+        <li><strong>Empty space is unknown.</strong> Blank areas are ignored. Drawing people also gives the engine an estimate of how many were present.</li>
+        <li><strong>Confidence is your control.</strong> Details you are sure of count more; uncertain ones still help without excluding anything. (In the simulations it did not raise accuracy; it lets you decide what matters.)</li>
+        <li><strong>A wrong detail can be set aside.</strong> Scores are a confidence-weighted average, not an all-or-nothing match. If several close matches disagree with a colour or an answer, RETRACE can suggest searching without it. It never tells you your memory is wrong.</li>
       </ul>
-      <p className="mt-3"><strong>Describe it in words.</strong> People who don't want to drag shapes can type or say their memory, in English or Japanese (<span>“me and my mother at the beach, I think she wore red”</span>, <span>「祖母と私、桜の木の下で。祖母は青い着物」</span>). Simple word rules, not an AI service, turn it into the canvas, so it works offline and every guess is visible and can be corrected.</p>
+      <p className="mt-3"><strong>Describe it in words.</strong> People who don't want to drag shapes can type or say their memory, in English or Japanese (<span>“me and my mother at the beach, I think she wore red”</span>, <span>「祖母と私、桜の木の下で。祖母は青い着物」</span>). Word rules turn the text into editable details. Voice availability depends on the browser, which may send audio to a speech service.</p>
       <p className="mt-3">It also asks questions. Among the closest candidates it finds the question whose answer would split them most evenly (information gain), such as “Was there water nearby?”</p>
 
       <H2>How it works</H2>
       <ul className="mt-3 list-disc space-y-2 pl-6">
-        <li><strong>Scene layout:</strong> <A href="https://arxiv.org/abs/2105.15203">SegFormer</A> (ADE20K) labels every pixel as sky, tree, building, mountain, water, grass, road, sand or indoor. Each photo becomes an 8×6 grid of what is where.</li>
-        <li><strong>People:</strong> <A href="https://docs.ultralytics.com/models/yolo11/">YOLO11</A> finds each person; the dominant colour of each torso is extracted with k-means in Lab colour space.</li>
+        <li><strong>Scene layout:</strong> <A href="https://arxiv.org/abs/2105.15203">SegFormer</A> (ADE20K) estimates the areas covered by sky, tree, building, mountain, water, grass, road, sand or indoor. Each photo becomes an 8×6 grid of what is where.</li>
+        <li><strong>People:</strong> <A href="https://docs.ultralytics.com/models/yolo11/">YOLO11</A> detects up to eight people per photo for the index; the dominant colour of each torso is extracted with k-means in Lab colour space.</li>
         <li><strong>Why not just text search?</strong> Vision-language models like CLIP are known to be weak at spatial relations and at attaching attributes to the right object (<A href="https://arxiv.org/abs/2210.01936">Yuksekgonul et al., 2022</A>). “A tree on the left, the person on the right wore red” is exactly that kind of query.</li>
-        <li>All analysis runs once, offline. Searching runs entirely in your browser: no photograph or memory is sent anywhere. No facial recognition is used.</li>
+        <li>All analysis runs once, offline. Searching runs entirely in your browser: drawings and typed memories stay local. No facial recognition is used.</li>
       </ul>
 
       <H2>Does it work? Measured results</H2>
       {bench ? (
         <>
-          <p className="mt-3 text-sm text-muted">{bench.perCondition.toLocaleString()} held-out simulated memories per condition, searched against all {bench.archive.toLocaleString()} photographs. (Another {bench.perCondition.toLocaleString()} per condition were used to tune the scoring settings and are not counted here.) Percentage of searches where the right photograph was in the top 1 / 5 / 10.</p>
+          <p className="mt-3 text-sm text-muted">{bench.perCondition.toLocaleString()} held-out simulated memories per condition, searched against all {bench.archive.toLocaleString()} photographs. (The benchmark evaluates odd-indexed memories. Automated tuning uses every fourth memory starting at index zero. Target photos can recur.) Percentage of searches where the right photograph was in the top 1 / 5 / 10.</p>
+          <section className="comparison">
+            <label htmlFor="condition">Compare top 10 retrieval</label>
+            <select id="condition" value={condition} onChange={e => setCondition(e.target.value)}>
+              {Object.entries(COND).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </select>
+            {['RETRACE full', 'RETRACE from the same sentence', 'CLIP text search'].map((method,i) => {
+              const value = bench.results[condition][method].top10
+              return <div key={method} className="bar-row">
+                <span>{['RETRACE canvas','RETRACE text','CLIP text'][i]}</span><div><i style={{ width: value + '%' }} /></div><strong>{value}%</strong>
+              </div>
+            })}
+            <p>The canvas includes coordinates that the sentences omit. Compare the two text rows for identical input. Simulations reuse the search engine’s detections and favour RETRACE.</p>
+          </section>
+          <h3 className="mt-8 font-serif text-2xl">Full benchmark</h3>
           {Object.entries(bench.results).map(([cond, rows]) => (
             <div key={cond} className="mt-6">
               <h3 className="text-sm text-ink">{COND[cond] ?? cond}</h3>
@@ -111,17 +127,17 @@ export function Research() {
               </table>
             </div>
           ))}
-          <p className="mt-4 text-sm text-muted"><strong className="text-ink">How the simulation works, and its limit.</strong> Each simulated memory is built from a photograph's own detected people and scenery, then made imperfect: positions moved, a colour swapped, elements dropped, random confidence. Because these memories come from the same detections the engine uses, they flatter it. The CLIP baseline receives the same memory written as a sentence (for example “a photo of 2 people, someone wearing red, a tree on the left”). “RETRACE from the same sentence” gives that exact sentence to RETRACE's Describe-it-in-words reader instead: same words, four to six times as often in the top 10 as CLIP. A sentence like that says nothing about where each person stood, so the reader scores what is unplaced only on whether it is there. Placing things on the canvas, where they were, is what lifts it much further; the site asks people to do that after typing. Real people are the fairer test, below.</p>
+          <p className="mt-4 text-sm text-muted"><strong className="text-ink">How the simulation works, and its limit.</strong> Each simulated memory is built from a photograph's own detected people and scenery, then made imperfect: positions moved, a colour swapped, elements dropped, random confidence. Because these memories come from the same detections the engine uses, they flatter it. The CLIP baseline receives the same memory written as a sentence (for example “a photo of 2 people, someone wearing red, a tree on the left”). “RETRACE from the same sentence” gives that exact sentence to RETRACE's Describe-it-in-words reader instead: both text methods receive identical words. A sentence like that says nothing about where each person stood, so the reader scores what is unplaced only on whether it is there. Placing things on the canvas, where they were, is what lifts it much further; the site asks people to do that after typing. RETRACE uses the average rank of tied photos. CLIP uses the first tied rank. Confidence weighting did not improve top 10 retrieval in these simulations.</p>
         </>
       ) : <p className="mt-3 text-muted">Benchmark results load here.</p>}
 
       <h3 className="mt-8 text-sm text-ink">Human test: the Memory Challenge</h3>
-      {found.length ? (
+      {human.length ? (
         <>
-          <p className="mt-2 text-sm"><span className="text-ink">{human.length} real attempts</span> (live count): {found.length} found their photograph ({Math.round(100 * found.length / human.length)}%), {top10} of them in the top 10 results; median position #{[...found].sort((a, b) => a.rank! - b.rank!)[Math.floor(found.length / 2)].rank}; median search time {[...found].sort((a, b) => a.seconds - b.seconds)[Math.floor(found.length / 2)].seconds}s.</p>
-          <p className="mt-2 text-xs text-muted">Each player sees a random photograph for five seconds, then searches all photographs from memory, with at most three picks. The search engine is never told the answer. Results are anonymous; testing by the developers is not counted. <a href="/challenge" className="underline">Add yours</a>.</p>
+          <p className="mt-2 text-sm"><span className="text-ink">{human.length} completed rounds</span>: {found.length} found their photograph ({Math.round(100 * found.length / human.length)}%), {top10} of them in the top 10 results. {found.length > 0 && <>Among successes, median position #{[...found].sort((a, b) => a.rank! - b.rank!)[Math.floor(found.length / 2)].rank}; median search time {[...found].sort((a, b) => a.seconds - b.seconds)[Math.floor(found.length / 2)].seconds}s.</>}</p>
+          <p className="mt-2 text-xs text-muted">The challenge samples photos with one to four detected people and visible scenery, favouring a small Commons subset. Players get five seconds and up to three picks. Results are self-reported by browsers, may include repeat plays or developer tests, and exclude abandoned rounds. <a href="/challenge" className="underline">Add yours</a>.</p>
         </>
-      ) : <p className="mt-2 text-sm text-muted">Results from real people appear here live as they play. <a href="/challenge" className="underline">Try the Memory Challenge</a>.</p>}
+      ) : <p className="mt-2 text-sm text-muted">{records ? 'No completed rounds yet.' : 'No challenge data available.'} <a href="/challenge" className="underline">Try the Memory Challenge</a>.</p>}
 
       <H2>Privacy and ethics</H2>
       <ul className="mt-3 list-disc space-y-2 pl-6">
@@ -137,7 +153,7 @@ export function Research() {
         <li>Pretrained models used as they are (no training): SegFormer-B5 (NVIDIA, ADE20K), YOLO11x (Ultralytics), CLIP ViT-B/32 (OpenAI, filtering and baseline only).</li>
         <li>Claude (Anthropic) was used to write much of the code and to help find and check sources. Codex (OpenAI) was used to review the idea and redesign the interface.</li>
         <li>“Describe it in words” uses hand-written word rules, not an AI model: what it understood is always shown on the canvas.</li>
-        <li>The introduction uses openly licensed demonstration photographs. These are not rescued photographs or images of the disasters described.</li>
+        <li>The introduction uses openly licensed demonstration photographs. The film uses Kokoro for synthetic narration and an original score generated in code. The images illustrate an imagined memory and do not show the disaster or rescued photographs.</li>
       </ul>
     </main>
   )

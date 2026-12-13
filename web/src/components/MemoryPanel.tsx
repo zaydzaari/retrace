@@ -3,7 +3,7 @@ import type { ColorName, Kind, Memory } from '../engine/types'
 import { Shape } from './Canvas'
 
 type Rgb = Record<ColorName, [number, number, number]>
-const COLORED: Kind[] = ['person', 'house', 'building', 'car']
+const COLORED: Kind[] = ['person', 'house', 'building']
 export const KINDS: { kind: Kind; label: string }[] = [
   { kind: 'person', label: 'Person' }, { kind: 'tree', label: 'Tree' }, { kind: 'house', label: 'House' },
   { kind: 'building', label: 'Building' }, { kind: 'mountain', label: 'Mountain' }, { kind: 'water', label: 'Water' },
@@ -42,9 +42,9 @@ export function Palette({ rgb, onAdd }: { rgb: Rgb; onAdd: (k: Kind) => void }) 
 
 function Dots({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
   return (
-    <div className="flex items-center gap-1" role="radiogroup" aria-label={`How sure are you about: ${label}`}>
+    <div className="flex items-center gap-1" role="group" aria-label={`How sure are you about: ${label}`}>
       {[0.2, 0.4, 0.6, 0.8, 1].map(v => (
-        <button key={v} role="radio" aria-checked={Math.abs(value - v) < 0.01} onClick={() => onChange(v)} aria-label={`${v * 100}% sure`} title={`${v * 100}% sure`}
+        <button key={v} aria-pressed={Math.abs(value - v) < 0.01} onClick={() => onChange(v)} aria-label={`${v * 100}% sure`} title={`${v * 100}% sure`}
           className={`h-5 w-5 border border-seal/70 ${v <= value + 0.01 ? 'bg-seal' : 'bg-transparent'}`} />
       ))}
     </div>
@@ -65,7 +65,7 @@ export function MemoryPanel({ memory, selected, rgb, onSelect, onChange }: Props
   const empty = !memory.elements.length && !memory.details.length
   return (
     <div className="space-y-2">
-      {empty && <p className="text-sm text-muted">Your remembered details will appear here. For each one, choose how sure you are.</p>}
+      {empty && <p className="text-sm text-muted">Add a detail to choose its colour and how certain you are.</p>}
       {memory.elements.map(e => {
         const colorOff = memory.ignored.includes(`${e.id}:color`)
         return (
@@ -73,10 +73,10 @@ export function MemoryPanel({ memory, selected, rgb, onSelect, onChange }: Props
             className={`border px-3 py-2 ${selected === e.id ? 'border-seal/70 bg-surface' : 'border-rule'} ${memory.ignored.includes(e.id) ? 'opacity-40' : ''}`}>
             <div className="flex items-center justify-between gap-2 text-sm">
               <span>{elementLabel(e)}</span>
-              <button aria-label="Remove" className="text-muted hover:text-ink" onClick={ev => { ev.stopPropagation(); onChange({ ...memory, elements: memory.elements.filter(x => x.id !== e.id) }) }}>×</button>
+              <button aria-label={`Remove ${elementLabel(e)} from memory`} className="text-muted hover:text-ink" onClick={ev => { ev.stopPropagation(); onChange({ ...memory, elements: memory.elements.filter(x => x.id !== e.id) }) }}>×</button>
             </div>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-xs text-muted">How sure?</span>
+              <span className="text-xs text-muted">How sure? {Math.round(e.confidence * 100)}%</span>
               <Dots value={e.confidence} label={elementLabel(e)} onChange={v => setEl(e.id, { confidence: v })} />
             </div>
             {COLORED.includes(e.kind) && (
@@ -86,7 +86,7 @@ export function MemoryPanel({ memory, selected, rgb, onSelect, onChange }: Props
                 ) : (
                   <div className="flex flex-wrap gap-1" aria-label="Colour">
                     {(Object.keys(rgb) as ColorName[]).map(c => (
-                      <button key={c} title={c} aria-label={c} onClick={() => setEl(e.id, { color: e.color === c ? undefined : c })}
+                      <button key={c} title={c} aria-label={c} aria-pressed={e.color === c} onClick={() => setEl(e.id, { color: e.color === c ? undefined : c })}
                         className={`h-6 w-6 border ${e.color === c ? 'border-seal ring-1 ring-seal' : 'border-rule'}`}
                         style={{ background: `rgb(${rgb[c].join(',')})` }} />
                     ))}
@@ -101,10 +101,10 @@ export function MemoryPanel({ memory, selected, rgb, onSelect, onChange }: Props
         <div key={d.key} className={`border border-rule px-3 py-2 ${memory.ignored.includes(`attr:${d.key}`) ? 'opacity-40' : ''}`}>
           <div className="flex items-center justify-between text-sm">
             <span>{detailLabel(d.key, d.value)}</span>
-            <button aria-label="Remove" className="text-muted hover:text-ink" onClick={() => onChange({ ...memory, details: memory.details.filter(x => x.key !== d.key) })}>×</button>
+            <button aria-label={`Remove ${detailLabel(d.key, d.value)}`} className="text-muted hover:text-ink" onClick={() => onChange({ ...memory, details: memory.details.filter(x => x.key !== d.key) })}>×</button>
           </div>
           <div className="mt-1.5 flex items-center justify-between">
-            <span className="text-xs text-muted">How sure?</span>
+            <span className="text-xs text-muted">How sure? {Math.round(d.confidence * 100)}%</span>
             <Dots value={d.confidence} label={detailLabel(d.key, d.value)} onChange={v => onChange({ ...memory, details: memory.details.map(x => (x.key === d.key ? { ...x, confidence: v } : x)) })} />
           </div>
         </div>

@@ -2,12 +2,25 @@ import { useEffect, useState } from 'react'
 import type { Archive, Cls, Element, Kind, Memory, Photo } from './engine/types'
 
 let cache: Promise<Archive> | null = null
-export const loadArchive = () => (cache ??= fetch('/index.json').then(r => r.json()))
+export const loadArchive = (): Promise<Archive> => (cache ??= fetch('/index.json')
+  .then(async response => {
+    if (!response.ok) throw new Error('Archive unavailable')
+    const archive = await response.json()
+    if (!Array.isArray(archive?.photos) || !archive.photos.length || !archive.meta) throw new Error('Invalid archive')
+    return archive as Archive
+  })
+  .catch(error => { cache = null; throw error }))
 
 export function useArchive() {
-  const [a, setA] = useState<Archive | null>(null)
-  useEffect(() => { loadArchive().then(setA) }, [])
-  return a
+  const [archive, setArchive] = useState<Archive | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    let active = true
+    loadArchive().then(data => { if (active) setArchive(data) }, () => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [attempt])
+  return { archive, failed, retry: () => { setFailed(false); setAttempt(n => n + 1) } }
 }
 
 export const emptyMemory = (): Memory => ({ elements: [], details: [], ignored: [] })

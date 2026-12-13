@@ -1,50 +1,89 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
-import { useArchive } from '../data'
-import { archiveNo } from '../components/Results'
+import { Film, MemoryPortrait } from './Film'
+import { MemoryExample } from './MemoryExample'
+import { Header } from './Layout'
+import featured from './featured.json'
 
-const kyodo = 'Kyodo News, survey of 37 municipalities, March 2026'
-const featured = ['p3306', 'p3338', 'p3302', 'p3408', 'p3348', 'p3291']
 function Actions() {
-  return <div className="story-actions"><Link className="button-primary" to="/search">Begin your search</Link><Link className="button-secondary" to="/challenge">Test your memory</Link></div>
+  return <div className="story-actions">
+    <Link className="button-primary" to="/search">Begin your search <span aria-hidden="true">→</span></Link>
+    <Link className="button-secondary" to="/challenge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 0v3m6 3 2-2m-8 8 3-4"/></svg>Test your memory</Link>
+  </div>
 }
+
+function Collection() {
+  const [index, setIndex] = useState(1)
+  const photo = featured[index]
+  const step = (delta: number) => setIndex(i => (i + delta + featured.length) % featured.length)
+  return <figure className="collection" aria-label="Demonstration photographs">
+    <div className="print-stack">
+      <div className="paper-print">
+        <img key={photo.id} src={'/photos/full/' + photo.id + '.jpg'} alt={photo.alt} loading="lazy" />
+        <div className="print-info"><span>No. {photo.id.slice(1)}</span><span>Demonstration collection</span></div>
+      </div>
+    </div>
+    <figcaption>
+      <div aria-live="polite"><a href={photo.url} target="_blank" rel="noreferrer">{photo.author}</a> · <span className="whitespace-nowrap">{photo.license}</span></div>
+      <div className="photo-steps">
+        <button aria-label="Previous photograph" onClick={() => step(-1)}>←</button>
+        <span>0{index + 1} / 0{featured.length}</span>
+        <button aria-label="Next photograph" onClick={() => step(1)}>→</button>
+      </div>
+    </figcaption>
+  </figure>
+}
+
 export function Landing() {
-  const archive = useArchive()
-  // Keep other tragedies and military material out of the featured story.
-  const other = /relocation|evacuee|evacuation|internment|incarcerat|manzanar|amache|assembly center|soldier|army|marine|military|war\b|wwii|navy|mcas|naf |bombing/i
-  const pool = archive?.photos.filter(p => p.src.startsWith('wc') && !other.test(`${p.credit.title} ${p.credit.author}`)) ?? []
-  const photos = featured.map(id => pool.find(p => p.id === id)).filter(p => p !== undefined)
-  const picture = (index: number) => {
-    const p = photos[index]
-    return p ? <figure className="catalogue-photo">
-      <img src={`/photos/full/${p.id}.jpg`} alt={p.credit.title} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-      <figcaption><span className="record-number">{archiveNo(p.id)}</span><span>{p.credit.title}<br />{p.credit.author} · {p.credit.license} · <a href={p.credit.url} target="_blank" rel="noreferrer">Source</a></span></figcaption>
-    </figure> : <p className="photo-loading" role="status">Loading demonstration photograph…</p>
-  }
   return <div className="story">
     <a href="#story-content" className="skip-link">Skip to story</a>
-    <header className="story-header"><Link to="/" className="wordmark" aria-label="RETRACE home">RETRACE</Link><nav aria-label="Main navigation"><Link to="/research">Research</Link><Link to="/search">Search the archive</Link></nav></header>
+    <Header />
     <main id="story-content">
+      <section className="cinema">
+        <MemoryPortrait />
+        <div className="cinema-inner">
+        <div className="hero-copy">
+          <p className="folio">After the headlines · Japan, 2011</p>
+          <h1>Find a photo<br/><em>from memory.</em></h1>
+          <p>Volunteers saved family photographs after Japan’s tsunami. Thousands are still unclaimed. Sketch a scene or describe it to search by memory.</p>
+          <div className="story-actions">
+            <Link className="button-primary" to="/search">Begin your search <span aria-hidden="true">→</span></Link>
+            <Film />
+          </div>
+        </div>
+        </div>
+        <div className="cinema-foot">
+          <a href="#story" className="continue-story"><span aria-hidden="true">↓</span> Try the example</a>
+          <Link to="/credits">Illustrative photograph · Marie-Sophie Mejan · CC BY 4.0</Link>
+        </div>
+      </section>
+      <MemoryExample />
+      <section className="history">
+        <div className="history-inner">
+          <div><p className="folio">Fifteen years later</p>
+            <h2>About <strong>790,000</strong></h2>
+            <p>rescued keepsakes remain in storage across Iwate, Miyagi and Fukushima.</p>
+            <Link to="/research">Read the research <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="history-text">
+            <h3>The photos were saved.<br/>The search continues.</h3>
+            <p>On 11 March 2011, the earthquake and tsunami swept away homes and family albums. Volunteers recovered photographs, cleaned them and digitised them. In Rikuzentakata alone, about 68,000 photographs were still unclaimed in March 2026.</p>
+            <p>Families can search with help from archive staff, including through online viewing. But what if you have no name or date to look up? You might remember a red coat, a tree on the left, or two people by the sea.</p>
+            <small>Kyodo News, March 2026 · Nippon Foundation, 2026</small>
+          </div>
+        </div>
+      </section>
       <section className="story-hero">
-        <div className="hero-copy"><h1>The photos were saved. The families still can't find them.</h1><p>After the 2011 tsunami, volunteers rescued family photographs. Finding yours still means travelling to an archive and looking through them by hand.</p><p>RETRACE lets you search with what you remember.</p><Actions /></div>
-        <div>{picture(0)}<p className="collection-note">Openly licensed demonstration photograph. Not a rescued photograph.</p></div>
+        <div className="hero-copy">
+          <p className="folio">The demonstration archive</p>
+          <h2>What do you <em>remember?</em></h2>
+          <p>A blue hat. A blanket. The view over someone’s shoulder. Even one detail can help you begin.</p>
+          <p>Sketch the scene or describe it in English or Japanese. RETRACE ranks 3,381 openly licensed photographs as you go. Real rescued photographs stay private.</p>
+          <Actions />
+        </div>
+        <Collection />
       </section>
-      <section className="story-section">
-        <div className="story-copy"><p className="section-date">11 March 2011</p><h2>Volunteers saved the photographs.</h2><p>The Great East Japan Earthquake and tsunami swept away homes and family albums. Volunteers pulled photographs from the debris, cleaned and digitised them.</p><p>One volunteer project alone digitised more than 750,000 images.</p><p className="story-source">NPR, 2021 · <Link to="/research">Sources and research</Link></p></div>{picture(1)}
-      </section>
-      <section className="story-section">
-        <div className="story-copy"><p className="section-date">Fifteen years later</p><h2 className="key-figure"><span>About</span>790,000</h2><p className="figure-description">rescued keepsakes are still stored in Iwate, Miyagi and Fukushima.</p><p>That includes about 68,000 photographs in Rikuzentakata alone.</p><p className="story-source">{kyodo}</p></div>{picture(2)}
-      </section>
-      <section className="story-section">
-        <div className="story-copy"><h2>Finding a photograph still takes a visit.</h2><p>To find yours, you travel there and look through them by hand. Many families moved away; many are elderly.</p><p className="story-source">{kyodo}</p></div>{picture(3)}
-      </section>
-      <section className="story-section">
-        <div className="story-copy"><h2>Some municipalities have stopped keeping them.</h2><p>14 municipalities have already disposed of stored items, citing deterioration, fewer people coming to collect, and storage costs.</p><p className="story-source">Kyodo News, 2026</p></div>{picture(4)}
-      </section>
-      <section className="story-section">
-        <div className="story-copy"><h2>The same problem follows other disasters.</h2><p>After Hurricane Helene in 2024 and the 2025 Los Angeles fires, volunteers posted found photos online one at a time. One had returned about 70 of more than 500.</p><p className="story-source">AP, 2025</p></div><div>{picture(5)}<p className="collection-note">This Japanese demonstration photograph does not depict those disasters.</p></div>
-      </section>
-      <section className="story-ending"><h2>The only search key a family has is memory. No search engine accepts it. RETRACE does.</h2><div><p>Draw, type or say what you remember, in English or Japanese. Say how sure you are. RETRACE handles a detail remembered wrong and ends with a claim request the archive verifies.</p><Actions /><Link className="research-link" to="/research">Read the research and sources</Link></div></section>
     </main>
-    <footer className="story-footer"><Link to="/" className="wordmark">RETRACE</Link><p>Real rescued photographs are private. RETRACE is designed to run inside the archive. This demonstration uses openly licensed photographs.</p><Link to="/credits">Photo credits</Link></footer>
+    <footer className="story-footer"><Link to="/" className="wordmark">RETRACE</Link><p>A demonstration using openly licensed photographs.</p><Link to="/credits">Photo credits</Link></footer>
   </div>
 }

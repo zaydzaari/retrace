@@ -34,7 +34,13 @@ const COLOR: [ColorName, string[], string[]][] = [
   ['pink', ['pink'], ['ピンク', '桃色']], ['brown', ['brown', 'beige'], ['茶']], ['black', ['black'], ['黒']],
   ['white', ['white'], ['白']], ['gray', ['gray', 'grey'], ['灰', 'グレー']],
 ]
-const NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, '二人': 2, '三人': 3, '四人': 4, '五人': 5, 'ふたり': 2 }
+const NUM: Record<string, number> = { no: 0, zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 }
+// Japanese people counters stand on their own: 三人 = three people
+const JA_COUNT: Record<string, number> = { '一人': 1, 'ひとり': 1, '二人': 2, 'ふたり': 2, '三人': 3, '四人': 4, '五人': 5, '六人': 6, '七人': 7, '八人': 8 }
+// words that contain a misleading shorter word: 赤ちゃん (baby) is not red (赤), 家族 (family) is not a house (家)
+const MASK = ['家族', '家の中']
+const OBJECT: Kind[] = ['tree', 'house', 'building', 'car']
+const NEG = /\b(no|without|not any|not a)\s+(\w+\s+)?$/
 const LEFT = ['left', '左'], RIGHT = ['right', '右'], MIDDLE = ['middle', 'centre', 'center', '真ん中', '中央']
 const UNSURE = ['i think', 'maybe', 'probably', 'not sure', 'perhaps', 'might', 'たぶん', '多分', 'かも', '気がする']
 const SURE = ['definitely', 'for sure', 'i am sure', "i'm sure", 'clearly', 'certainly', '絶対', '確か', 'はっきり']
@@ -86,10 +92,16 @@ export function describe(input: string): Described {
     const here: { el: Element; at: number }[] = []
 
     // people: "two people", "my parents", "me", "母"
-    const counted = find(clause, Object.keys(NUM)).map(h => ({ ...h, n: NUM[h.word] }))
-      .concat([...clause.matchAll(/\b([1-9])\b/g)].map(m => ({ at: m.index!, word: m[1], n: +m[1] })))
+    const jaCount = find(clause, Object.keys(JA_COUNT)).map(h => ({ ...h, n: JA_COUNT[h.word] }))
+      .concat([...clause.matchAll(/([0-9]{1,2})人/g)].map(m => ({ at: m.index!, word: m[0], n: Math.min(12, +m[1]) })))
+    const counted = jaCount.concat(find(clause, Object.keys(NUM)).map(h => ({ ...h, n: NUM[h.word] })))
+      .concat([...clause.matchAll(/\b([0-9]{1,2})\b/g)].map(m => ({ at: m.index!, word: m[1], n: Math.min(12, +m[1]) })))
     const plural = find(clause, Object.keys(PLURAL_EN))
-    const singles = find(clause, [...PERSON_EN, ...PERSON_JA]), pairs = find(clause, [...PAIR_EN, ...PAIR_JA])
+    const pairs = find(clause, [...PAIR_EN, ...PAIR_JA])
+    const inside = (h: Hit, spans: Hit[]) => spans.some(s => s.at <= h.at && h.at + h.word.length <= s.at + s.word.length && s !== h)
+    // 祖父母 (grandparents) is one pair, not 祖父 + 母 as well
+    const singles = find(clause, [...PERSON_EN, ...PERSON_JA]).filter(h => !inside(h, pairs))
+    const spans = [...singles, ...pairs, ...find(clause, MASK)]
     const add = (at: number, word?: string) => {
       const g = word ? who(word) : -1
       const known = g >= 0 ? named.get(g) : undefined
@@ -99,7 +111,7 @@ export function describe(input: string): Described {
       here.push({ el, at })
       if (g >= 0) named.set(g, el)
     }
-    if (counted.length && (plural.length || singles.length)) for (let i = 0; i < counted[0].n; i++) add(counted[0].at)
+    if (jaCount.length || (counted.length && (plural.length || singles.length))) for (let i = 0; i < counted[0].n; i++) add(counted[0].at)
     else {
       for (const h of singles) add(h.at, h.word)
       for (const h of pairs) { add(h.at); add(h.at) }
@@ -108,15 +120,20 @@ export function describe(input: string): Described {
 
     // scenery
     for (const [kind, en, ja] of SCENE) {
-      const h = find(clause, [...en, ...ja])[0]
-      if (!h || scenery.some(s => s.kind === kind) || (kind === 'house' && scenery.some(s => s.kind === 'building'))) continue
+      // skip words inside other words (家 in 家族) and negated ones ("no trees", "without a car")
+      const h = find(clause, [...en, ...ja]).find(x => !inside(x, spans) && !NEG.test(clause.slice(0, x.at)))
+      if (!h) continue
+      const same = scenery.filter(s => s.kind === kind)
+      // a second tree or house is new only when it is somewhere else ("a tree on the left and a tree on the right")
+      const another = OBJECT.includes(kind) && pos !== undefined && same.length > 0 && same.every(s => s.pos === 'x' && Math.abs(s.x - pos) > 0.2)
+      if ((same.length && !another) || (kind === 'house' && scenery.some(s => s.kind === 'building'))) continue
       const el: Element = { ...newElement(kind, kind === 'tree' || kind === 'house' || kind === 'car' || kind === 'building' ? spawnX(kind, 0) : 0.5), confidence: conf, pos: 'free' }
       scenery.push(el)
       here.push({ el, at: h.at })
     }
 
     // colour: goes to the nearest person (or house/car) in this clause, else to the last person mentioned
-    for (const c of find(clause, COLOR.flatMap(c => [...c[1], ...c[2]]))) {
+    for (const c of find(clause, COLOR.flatMap(c => [...c[1], ...c[2]])).filter(c => !inside(c, spans))) {
       const name = COLOR.find(x => x[1].includes(c.word) || x[2].includes(c.word))![0]
       const targets = here.filter(t => t.el.kind === 'person' || t.el.kind === 'house' || t.el.kind === 'car')
       const near = targets.sort((a, b) => Math.abs(a.at - c.at) - Math.abs(b.at - c.at))[0]?.el
